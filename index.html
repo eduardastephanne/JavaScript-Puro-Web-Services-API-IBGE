@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Estados do Brasil (API IBGE)</h2>
+    
+    <select id="estados">
+        <option>Selecione um estado...</option>
+    </select>
+
+    <script>
+        // Faz a requisição para a API do IBGE
+        fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome")
+            .then(resposta => resposta.json()) // Converte para JSON
+            .then(estados => {
+                let select = document.getElementById("estados");
+                
+                // Para cada estado, adiciona uma linha <option> dentro do <select>
+                estados.forEach(estado => {
+                    select.innerHTML += `<option value="${estado.sigla}">${estado.nome}</option>`;
+                });
+            });
+    </script>
+</body>
+</html>
